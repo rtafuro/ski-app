@@ -5,7 +5,7 @@ import type { VideoSource } from 'expo-video';
  * Vengono riprodotte una dopo l'altra, poi si ricomincia dalla prima.
  *
  * Per aggiungerne una, metti il file in `assets/videos/` e aggiungi qui una riga:
- *   require('../../assets/videos/powder.mp4'),
+ *   require('../../../assets/videos/powder.mp4'),
  * Si possono usare anche URL remoti: 'https://.../clip.mp4'.
  *
  * Standard per tutte le clip: verticali 9:16, 720×1280, 30 fps, H.264, senza audio,
@@ -20,9 +20,9 @@ import type { VideoSource } from 'expo-video';
 // Oppure, inserirli nella cache del dispositivo su cui gira l'app.
  */
 export const WELCOME_VIDEOS: VideoSource[] = [
-    require("../../assets/videos/snowboard.mp4"),
-    require("../../assets/videos/slope.mp4"),
-    require("../../assets/videos/ski-slide.mp4"),
-    require("../../assets/videos/ski-lift.mp4"),
-    require("../../assets/videos/ski-lift-2.mp4")
+    require("../../../assets/videos/snowboard.mp4"),
+    require("../../../assets/videos/slope.mp4"),
+    require("../../../assets/videos/ski-slide.mp4"),
+    require("../../../assets/videos/ski-lift.mp4"),
+    require("../../../assets/videos/ski-lift-2.mp4")
 ];

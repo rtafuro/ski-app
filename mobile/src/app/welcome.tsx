@@ -4,11 +4,11 @@ import { useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { FaceIdGlyph } from '@/components/face-id-glyph';
-import { VideoBackground } from '@/components/video-background';
+import { VideoBackground } from '@/features/welcome/video-background';
 import { APP_NAME, colors } from '@/constants/theme';
-import { WELCOME_VIDEOS } from '@/constants/welcome-videos';
-import { useBiometrics } from '@/hooks/use-biometrics';
+import { WELCOME_VIDEOS } from '@/features/welcome/welcome-videos';
+import { FaceIdGlyph } from '@/features/auth/face-id-glyph';
+import { useBiometrics } from '@/features/auth/use-biometrics';
 
 export default function WelcomeScreen() {
   const { kind, label, authenticate } = useBiometrics();
@@ -53,7 +53,8 @@ export default function WelcomeScreen() {
 
         <View style={styles.actions}>
           <Pressable
-            onPress={onSignIn}
+            // onPress={onSignIn}
+            onPress={() => router.push('/home')}
             disabled={busy || kind === null}
             accessibilityRole="button"
             accessibilityLabel={label}
