@@ -3,11 +3,14 @@
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
+    "@maplibre/maplibre-react-native": "^11.5.1",
     "expo": "^58.0.26",
     "expo-constants": "~58.0.16",
+    "expo-dev-client": "~58.0.22",
     "expo-linear-gradient": "~58.0.4",
     "expo-linking": "~58.0.17",
     "expo-local-authentication": "~58.0.3",
+    "expo-location": "~58.0.23",
     "expo-router": "~58.0.32",
     "expo-status-bar": "~58.0.5",
     "expo-video": "~58.0.14",
@@ -26,6 +29,7 @@
   },
   "scripts": {
     "start": "expo start",
+    "resorts": "node scripts/build-resorts.mjs",
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web"
