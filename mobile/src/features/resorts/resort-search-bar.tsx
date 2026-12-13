@@ -3,7 +3,8 @@ import { FlatList, Keyboard, Pressable, StyleSheet, Text, TextInput, View } from
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { colors } from '@/constants/theme';
-import { countryFlag, formatDistance, formatPlace } from './resort-utils';
+import { formatDistance } from '@/constants/geo';
+import { countryFlag, formatPlace } from './resort-utils';
 import type { Resort } from './types';
 import { useResortSearch } from './use-resort-search';
 

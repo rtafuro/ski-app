@@ -43,7 +43,15 @@
         }
       ],
       "expo-status-bar",
-      "@maplibre/maplibre-react-native"
+      "@maplibre/maplibre-react-native",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Usa il microfono per parlare con i tuoi amici col walkie-talkie.",
+          "recordAudioAndroid": true
+        }
+      ],
+      "expo-notifications"
     ],
     "scheme": "skiapp",
     "experiments": {

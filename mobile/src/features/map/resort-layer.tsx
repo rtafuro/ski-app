@@ -36,6 +36,7 @@ export function ResortLayer({ onResortPress, onClusterPress }: ResortLayerProps)
   const sourceRef = useRef<GeoJSONSourceRef>(null);
 
   async function handlePress(event: PressEvent) {
+    event.stopPropagation(); // il tocco su un fiocco non deve espandere la mappa
     const feature = event.nativeEvent.features[0];
     if (feature?.geometry.type !== 'Point') return;
     const center = feature.geometry.coordinates as [number, number];
