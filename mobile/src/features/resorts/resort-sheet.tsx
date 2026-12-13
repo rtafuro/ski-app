@@ -26,11 +26,13 @@ type ResortSheetProps = {
   /* null = pannello chiuso. */
   resort: Resort | null;
   distanceKm: number | null;
+  /* Spazio in basso coperto da altri elementi (es. tab bar): il contenuto scorre fin sopra. */
+  bottomInset?: number;
   onClose: () => void;
 };
 
 /** Pannello che sale dal basso fino a metà schermo con le informazioni del comprensorio. */
-export function ResortSheet({ resort, distanceKm, onClose }: ResortSheetProps) {
+export function ResortSheet({ resort, distanceKm, bottomInset, onClose }: ResortSheetProps) {
   const insets = useSafeAreaInsets();
   const { height: windowHeight } = useWindowDimensions();
   const sheetHeight = Math.round(windowHeight * RESORT_SHEET_RATIO);
@@ -97,7 +99,7 @@ export function ResortSheet({ resort, distanceKm, onClose }: ResortSheetProps) {
         </View>
       </GestureDetector>
 
-      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 24 }]}>
+      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: (bottomInset ?? insets.bottom) + 24 }]}>
         <View style={styles.stats}>
           <Stat
             icon="trending-up"

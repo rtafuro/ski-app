@@ -16,6 +16,7 @@ import { LocationDeniedBanner } from '@/features/map/location-denied-banner';
 import { SkiMap } from '@/features/map/ski-map';
 import type { SkiMapRef } from '@/features/map/types';
 import { useLocation } from '@/features/map/use-location';
+import { useTabBarSpace } from '@/features/navigation/glass-tab-bar';
 import { ResortSearchBar } from '@/features/resorts/resort-search-bar';
 import { RESORT_SHEET_RATIO, ResortSheet } from '@/features/resorts/resort-sheet';
 import type { Resort } from '@/features/resorts/types';
@@ -28,6 +29,7 @@ const COMPACT_MAP_RATIO = 0.5;
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
+  const tabBarSpace = useTabBarSpace();
   const { height: windowHeight } = useWindowDimensions();
   const { status, location } = useLocation();
   const friends = useFriends();
@@ -85,7 +87,7 @@ export default function HomeScreen() {
         scrollEnabled={!expanded && !touchingMap}
         contentContainerStyle={{
           paddingTop: expanded ? 0 : insets.top + SEARCH_BAR_SPACE,
-          paddingBottom: insets.bottom + 24,
+          paddingBottom: tabBarSpace + 24,
         }}
       >
         <View
@@ -104,7 +106,7 @@ export default function HomeScreen() {
             onResortPress={selectResort}
             expanded={expanded}
             onToggleExpanded={toggleExpanded}
-            bottomInset={selected ? sheetCoverage(expanded) : 0}
+            bottomInset={selected ? sheetCoverage(expanded) : expanded ? tabBarSpace : 0}
             friends={friends}
             onFriendPress={focusFriend}
           />
@@ -133,7 +135,12 @@ export default function HomeScreen() {
       {/* Elementi fissi sopra la pagina. */}
       <ResortSearchBar here={here} onSelect={selectResort} />
       {status === 'denied' && <LocationDeniedBanner />}
-      <ResortSheet resort={selected} distanceKm={selectedDistance} onClose={() => setSelected(null)} />
+      <ResortSheet
+        resort={selected}
+        distanceKm={selectedDistance}
+        bottomInset={tabBarSpace}
+        onClose={() => setSelected(null)}
+      />
     </View>
   );
 }
