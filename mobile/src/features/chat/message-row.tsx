@@ -51,7 +51,6 @@ export function MessageRow({
 
   const meta = (
     <Text style={[styles.meta, mine && styles.metaMine]}>
-      {message.kind === 'audio' && `${formatAudioDuration(message.durationMs)} · `}
       {formatTimeAgo(message.createdAt)}
     </Text>
   );
@@ -101,9 +100,10 @@ export function MessageRow({
           {message.waveform && message.waveform.length > 0 && (
             <Waveform levels={message.waveform} color={mine ? colors.night : colors.snow} height={22} />
           )}
-          {meta}
+          <Text style={[styles.meta, mine && styles.metaMine]}>{formatAudioDuration(message.durationMs)}</Text>
           {!message.read && <View style={styles.unread} />}
         </View>
+        {meta}
       </Pressable>
     );
 
