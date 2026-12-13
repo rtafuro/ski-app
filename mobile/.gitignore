@@ -12,3 +12,4 @@ android/
 *.mobileprovision
 .env*.local
 .DS_Store
+.claude

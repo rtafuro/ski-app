@@ -1,5 +1,6 @@
 import type { Ref } from 'react';
 
+import type { Friend } from '@/features/friends/types';
 import type { Resort } from '@/features/resorts/types';
 
 /* Modalità visualizzazione della mappa. */
@@ -31,7 +32,10 @@ export type UserLocation = {
 
 /* Comandi che la schermata può dare alla mappa. */
 export type SkiMapRef = {
-  flyToResort: (resort: Resort) => void;
+  /* `coveredBottom`: px della mappa coperti in basso (es. dal pannello del comprensorio). */
+  flyToResort: (resort: Resort, coveredBottom?: number) => void;
+  /* Centra un punto qualsiasi (es. la posizione di un amico). */
+  flyTo: (center: [number, number]) => void;
 };
 
 /* Parametri del componente `SkiMap`. */
@@ -40,6 +44,12 @@ export type SkiMapProps = {
   ref?: Ref<SkiMapRef>;
   /* Tocco su un fiocco. */
   onResortPress: (resort: Resort) => void;
-  /* Spazio occupato in basso da altri elementi (es. la scheda): i pulsanti salgono. */
+  /* Px della mappa coperti in basso da altri elementi (es. il pannello del comprensorio): i pulsanti salgono. */
   bottomInset: number;
+  /* true = schermo intero, false = riquadro nella pagina. */
+  expanded: boolean;
+  onToggleExpanded: () => void;
+  /* Amici da mostrare sulla mappa (solo gli online). */
+  friends: Friend[];
+  onFriendPress: (friend: Friend) => void;
 };

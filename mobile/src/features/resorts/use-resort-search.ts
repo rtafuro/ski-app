@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 
 import { RESORTS } from './resorts';
-import { distanceKm, normalize } from './resort-utils';
+import { distanceKm } from '@/constants/geo';
+import { normalize } from './resort-utils';
 import type { Resort } from './types';
 
 export type ResortResult = { resort: Resort; distanceKm: number | null };
